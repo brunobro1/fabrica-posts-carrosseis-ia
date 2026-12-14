@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ZapPost — carrossel com o fato do seu balcão</title>
+<style>
+  body { margin:0; font-family:"Segoe UI",sans-serif; background:#0c1218; color:#f8fafc; }
+  .wrap { max-width:920px; margin:0 auto; padding:24px 16px 64px; }
+  .banner { display:none; background:#0b2433; padding:12px; text-align:center; }
+  img { width:100%; border-radius:14px; }
+  .card { background:#15202b; border:1px solid #243444; border-radius:16px; padding:16px; margin:14px 0; }
+  a.cta { background:#38bdf8; color:#082f49; font-weight:800; text-decoration:none; padding:12px 16px; border-radius:10px; display:inline-block; }
+  input { width:100%; margin-top:4px; padding:8px; border-radius:8px; border:1px solid #243444; background:#0b1218; color:#fff; }
+  label { color:#94a3b8; font-size:13px; display:block; margin-bottom:8px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td, th { border:1px solid #243444; padding:8px; text-align:left; }
+  .ethic { border-left:4px solid #fbbf24; }
+</style>
+</head>
+<body>
+<div class="banner" id="b"></div>
+<div class="wrap">
+  <h1>Sete quadros com um fato do seu negócio. Sem promessa de viral.</h1>
+  <p>Para clínica, loja e autônomo que trava na hora de postar. O portal monta a estrutura. Você cola no editor que já usa.</p>
+  <img src="criativos/capa-hero-16x9.jpg" alt="Dono de comércio olhando o celular no balcão" />
+  <p><a class="cta" href="#oferta">Ver o pacote de R$ 67</a> <a href="index.html">Teste de 60s</a></p>
+  <div class="card">
+    <h2>Conta ao vivo — posts no mês</h2>
+    <label>Dias de post por semana<input id="d" type="number" min="1" max="7" value="3"></label>
+    <p>Em 30 dias isso são <strong id="n"></strong> publicações de um assunto só. Não é previsão de alcance.</p>
+  </div>
+  <img src="criativos/antes-depois-16x9.jpg" alt="Mesa bagunçada e mesa organizada" />
+  <div class="card">
+    <table>
+      <tr><th></th><th>Gerador genérico</th><th>ZapPost</th></tr>
+      <tr><td>Texto</td><td>Serve para qualquer conta</td><td>Exige um fato que você digita</td></tr>
+      <tr><td>Visual</td><td>Muitas vezes um modelo repetido</td><td>Checklist de leitura no celular; o desenho continua no seu editor</td></tr>
+      <tr><td>Calendário</td><td>Raramente</td><td>Datas reais a partir do dia que você marca</td></tr>
+      <tr><td>Promessa de viral</td><td>Comum</td><td>Não fazemos</td></tr>
+    </table>
+  </div>
+  <div class="card" id="oferta">
+    <h2>R$ 67, uma vez</h2>
+    <ul>
+      <li>Gerador de 7 quadros</li>
+      <li>30 ganchos de capa</li>
+      <li>Calendário de 30 dias</li>
+      <li>Checklist de 5 segundos</li>
+      <li>Legenda com uma chamada</li>
+      <li>Backup JSON e certificado de uso</li>
+    </ul>
+    <h3>Atalho opcional — R$ 27</h3>
+    <p>50 estruturas de carrossel por tipo de negócio e 40 chamadas de direct para copiar. O portal principal já funciona sem isso.</p>
+    <p><a class="cta" href="#etica">Quero Acesso Vitalício por R$ 67 →</a></p>
+  </div>
+  <div class="card ethic" id="etica">
+    <h2>Teto ético</h2>
+    <p>Organização de conteúdo. Sem alcance garantido, sem faturamento e sem depoimento. Garantia de 7 dias corridos na plataforma (CDC Art. 49). Suporte dedicado pelo e-mail de confirmação da compra.</p>
+  </div>
+</div>
+<script>
+function calc() {
+  const d = Math.min(7, Math.max(1, parseFloat(document.getElementById("d").value) || 1));
+  document.getElementById("n").textContent = String(Math.round(d * 30 / 7));
+}
+document.getElementById("d").oninput = calc;
+calc();
+(function () {
+  const p = new URLSearchParams(location.search);
+  if (!p.get("perfil")) return;
+  const b = document.getElementById("b");
+  b.style.display = "block";
+  b.textContent = "Diagnóstico: " + p.get("perfil") + " · índice " + (p.get("score") || "-") + "/100.";
+})();
+</script>
+</body>
+</html>

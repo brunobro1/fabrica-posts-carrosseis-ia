@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Teste de 60 segundos — ZapPost</title>
+<style>
+  body { margin:0; font-family:"Segoe UI",sans-serif; background:#0c1218; color:#f8fafc; }
+  .wrap { max-width:680px; margin:0 auto; padding:24px 16px 48px; }
+  .card { background:#15202b; border:1px solid #243444; border-radius:16px; padding:20px; }
+  button { display:block; width:100%; text-align:left; margin:8px 0; padding:12px; border-radius:10px; background:#0b1218; color:#fff; border:1px solid #243444; cursor:pointer; }
+  .bar { height:6px; background:#1e293b; border-radius:99px; margin-bottom:12px; }
+  .bar span { display:block; height:100%; background:#38bdf8; width:0; }
+  a { color:#0c1218; background:#38bdf8; font-weight:800; text-decoration:none; padding:12px 14px; border-radius:10px; display:inline-block; margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="bar"><span id="bar"></span></div><div class="card" id="box"></div></div>
+<script>
+const NEXT = "oferta.html";
+const Q = [
+  ["O post de hoje nasce de onde?", [["Peço para a IA inventar", "generico", 18], ["Uso um modelo igual toda semana", "template", 14], ["Começo por uma dúvida real do balcão", "ok", 0]]],
+  ["Quantos assuntos entram num carrossel?", [["Três ou mais", "generico", 16], ["Dois, se sobrar espaço", "generico", 8], ["Um só", "ok", 0]]],
+  ["A legenda pede o que?", [["Curtir, comentar, salvar e chamar", "cta", 16], ["Não tem pedido claro", "cta", 12], ["Uma ação só", "ok", 0]]],
+  ["Você tem as datas dos próximos posts?", [["Publico quando lembro", "calendario", 16], ["Tenho uma ideia solta", "calendario", 8], ["Tenho dias marcados", "ok", 0]]],
+  ["Como você confere a leitura?", [["No computador", "template", 10], ["Não confiro", "template", 14], ["No celular, com contraste", "ok", 0]]],
+  ["O que mais trava a publicação?", [["Texto sem cara do negócio", "generico", 10], ["Visual repetido", "template", 10], ["Não sei o que postar na semana", "calendario", 10]]]
+];
+let step = 0, score = 0;
+const hits = { generico: 0, template: 0, cta: 0, calendario: 0 };
+function draw() {
+  document.getElementById("bar").style.width = Math.round(step / Q.length * 100) + "%";
+  const box = document.getElementById("box");
+  if (step >= Q.length) {
+    let g = "generico", best = -1;
+    Object.keys(hits).forEach(function (k) { if (hits[k] > best) { best = hits[k]; g = k; } });
+    const nome = { generico: "Texto genérico", template: "Cara de modelo", cta: "Chamada confusa", calendario: "Sem data no calendário" }[g];
+    const s = Math.max(8, Math.min(96, score));
+    box.innerHTML = "<h1>" + nome + "</h1><p>Índice " + s + "/100. Maior índice, mais o post depende de texto solto. O próximo passo é montar 7 quadros com um fato seu.</p><a href='" + NEXT + "?perfil=" + encodeURIComponent(nome) + "&score=" + s + "&gargalo=" + g + "'>Ver a oferta deste diagnóstico</a>";
+    document.getElementById("bar").style.width = "100%";
+    return;
+  }
+  const item = Q[step];
+  box.innerHTML = "<h2>" + item[0] + "</h2>";
+  item[1].forEach(function (o) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = o[0];
+    b.onclick = function () { score += o[2]; if (o[1] !== "ok") hits[o[1]] += o[2]; step += 1; draw(); };
+    box.appendChild(b);
+  });
+}
+draw();
+</script>
+</body>
+</html>
